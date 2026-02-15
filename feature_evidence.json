@@ -1,0 +1,154 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-remove-all-backend-dependencies-and-internet-computer-actor-usage-so-the-project-runs-as-a-frontend-only-site-with-no-motoko-canister-required",
+      "featureTitle": "Remove all backend dependencies and Internet Computer actor usage so the project runs as a frontend-only site with no Motoko canister required.",
+      "files": [
+        "frontend/index.html",
+        "frontend/src/main.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-convert-the-react-typescript-tailwind-implementation-into-a-plain-html-css-javascript-implementation-while-keeping-the-current-ui-theme-chapters-and-animation-effects-visually-and-behaviorally-the-same",
+      "featureTitle": "Convert the React + TypeScript + Tailwind implementation into a plain HTML/CSS/JavaScript implementation while keeping the current UI, theme, chapters, and animation effects visually and behaviorally the same.",
+      "files": [
+        "frontend/src/chapters/chapter1.js",
+        "frontend/src/chapters/chapter2.js",
+        "frontend/src/chapters/chapter3.js",
+        "frontend/src/chapters/chapter4.js",
+        "frontend/src/chapters/chapter5.js",
+        "frontend/src/chapters/chapter6.js",
+        "frontend/src/chapters/chapter7.js",
+        "frontend/src/chapters/chapter8.js",
+        "frontend/src/chapters/chapter9.js",
+        "frontend/src/index.css",
+        "frontend/src/ui/typewriter.js",
+        "frontend/src/ui/wordByWord.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-chapter-navigation-in-plain-javascript-that-preserves-the-existing-chapter-based-routing-behavior-starting-at-chapter-1-and-allowing-navigation-between-chapters-without-using-tanstack-router",
+      "featureTitle": "Implement chapter navigation in plain JavaScript that preserves the existing chapter-based routing behavior (starting at chapter 1 and allowing navigation between chapters) without using TanStack Router.",
+      "files": [
+        "frontend/src/router/router.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-preserve-the-global-cinematic-background-and-overlay-effects-in-plain-javascript-including-the-animated-canvas-gradient-and-the-noise-smoke-overlays-using-the-same-existing-static-assets",
+      "featureTitle": "Preserve the global cinematic background and overlay effects in plain JavaScript, including the animated canvas gradient and the noise/smoke overlays using the same existing static assets.",
+      "files": [
+        "frontend/index.html",
+        "frontend/src/background/globalBackground.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-replace-backend-feedback-submission-with-a-frontend-only-equivalent-while-preserving-the-exact-ux-flow-enforce-the-150-170-word-validation-show-the-same-error-states-and-after-successful-submission-fade-out-music-and-show-the-final-closure-overlay",
+      "featureTitle": "Replace backend feedback submission with a frontend-only equivalent while preserving the exact UX flow: enforce the 150–170 word validation, show the same error states, and after successful submission fade out music and show the final closure overlay.",
+      "files": [
+        "frontend/src/chapters/chapter9.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-preserve-all-interactive-story-state-behaviors-music-start-mute-memory-modal-selection-flame-blown-out-state-gift-opened-state-feedback-submitted-state-using-plain-javascript-state-management-while-keeping-the-same-interaction-timings-and-transitions",
+      "featureTitle": "Preserve all interactive story state behaviors (music start/mute, memory modal selection, flame blown-out state, gift opened state, feedback submitted state) using plain JavaScript state management while keeping the same interaction timings and transitions.",
+      "files": [
+        "frontend/src/audio/musicController.js",
+        "frontend/src/state/storyState.js",
+        "frontend/src/ui/muteToggle.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-keep-all-existing-static-assets-generated-images-and-audio-and-ensure-the-plain-html-css-js-version-references-them-with-the-same-urls-paths-so-visuals-and-audio-remain-unchanged",
+      "featureTitle": "Keep all existing static assets (generated images and audio) and ensure the plain HTML/CSS/JS version references them with the same URLs/paths so visuals and audio remain unchanged.",
+      "files": [
+        "frontend/src/audio/musicController.js",
+        "frontend/src/chapters/chapter2.js",
+        "frontend/src/chapters/chapter5.js",
+        "frontend/src/chapters/chapter8.js",
+        "frontend/src/content/memories.js",
+        "frontend/src/content/moments.js",
+        "frontend/src/content/poems.js",
+        "frontend/src/content/quotes.js",
+        "frontend/src/content/reflection.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

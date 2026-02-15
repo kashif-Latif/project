@@ -1,0 +1,163 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-15T11:16:09.954Z",
+  "summary": "Diff adds a parallel plain-JS implementation for chapters/router/background/music, but evidence is insufficient that the app has been fully converted to a plain HTML/CSS/JS runtime entrypoint or that all required UX/overlay/feedback behaviors are preserved. Additionally, backend Motoko code is still present and even extended (migration), which conflicts with removing backend dependencies.",
+  "missing_requirements": [
+    {
+      "id": "REQ-1",
+      "requirement": "Remove all backend dependencies and Internet Computer actor usage so the project runs as a frontend-only site with no Motoko canister required.",
+      "reason": "The diff still includes/updates Motoko backend code (backend/main.mo) and adds a Motoko migration module, which indicates the backend is not removed. Also, there is no explicit evidence in the provided diff summary that all frontend IC actor creation/usage (e.g., submitFeedback via actor) was removed; only new frontend-only modules are shown.",
+      "evidence": [
+        "backend/main.mo",
+        "backend/migration.mo"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "requirement": "Convert the React + TypeScript + Tailwind implementation into a plain HTML/CSS/JavaScript implementation with no React root render, while preserving UI/theme/chapters/animations.",
+      "reason": "While many plain JS chapter modules were added, the diff summary does not show a plain HTML runtime entrypoint (e.g., index.html) and does not show removal of the React mounting path. Many React/TSX files are still present and modified, which is not evidence of a completed framework removal.",
+      "evidence": [
+        "frontend/src/main.js",
+        "frontend/src/App.tsx",
+        "frontend/src/main.tsx (mentioned immutable; no evidence of change)"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "requirement": "Preserve global cinematic background and overlay effects (animated canvas gradient plus noise/smoke overlays) using the same existing static assets.",
+      "reason": "The new background implementation shows only an animated gradient on a canvas and resize handling. There is no evidence of rendering/positioning the noise and smoke overlay images (e.g., /assets/generated/noise-tile... and smoke-overlay...).",
+      "evidence": [
+        "frontend/src/background/globalBackground.js"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "requirement": "Replace backend feedback submission with a frontend-only equivalent preserving exact UX flow (150–170 word validation, same error states, fade out music, closure overlay delay), and persist locally with no backend network calls.",
+      "reason": "Chapter 9 references a new createFeedbackForm(), but the diff summary does not include the feedback form implementation, validation logic, error state behavior, closure overlay timing, local persistence (localStorage), or proof of no backend calls.",
+      "evidence": [
+        "frontend/src/chapters/chapter9.js"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "requirement": "Preserve all interactive story state behaviors (music start/mute, memory modal selection, flame/gift/feedback state) using plain JS state management with matching timings/transitions.",
+      "reason": "Music start and fade-in/out are implemented in the new musicController, and gift opening includes a ~1500ms delay, but the diff summary does not show implementations for mute toggle UI behavior, cake flame cursor-follow + drag-to-blow interaction details, state persistence across refresh, or memory modal/swipe equivalence beyond references to helper modules (not shown).",
+      "evidence": [
+        "frontend/src/audio/musicController.js",
+        "frontend/src/chapters/chapter8.js",
+        "frontend/src/chapters/chapter9.js",
+        "frontend/src/chapters/chapter3.js"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "requirement": "Keep all existing static assets and reference them with the same URLs/paths so visuals/audio remain unchanged.",
+      "reason": "Some assets are referenced via /assets/... in new chapters and music controller, but the diff summary does not provide comprehensive evidence that all required assets across all chapters/interactions are still referenced and unchanged in the converted app.",
+      "evidence": [
+        "frontend/src/audio/musicController.js",
+        "frontend/src/chapters/chapter2.js",
+        "frontend/src/chapters/chapter5.js",
+        "frontend/src/chapters/chapter8.js"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Added/retained Motoko backend migration and an empty actor setup instead of removing the backend entirely.",
+      "reason": "BuildRequest requires running frontend-only with no Motoko canister required; adding a backend migration module and keeping backend/main.mo suggests extra backend work not requested and potentially contrary to REQ-1.",
+      "evidence": [
+        "backend/migration.mo",
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "confidence": 0.62,
+  "changed_files": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/animations/motion.ts",
+    "frontend/src/audio/MusicController.ts",
+    "frontend/src/audio/musicController.js",
+    "frontend/src/background/globalBackground.js",
+    "frontend/src/chapters/chapter1.js",
+    "frontend/src/chapters/chapter2.js",
+    "frontend/src/chapters/chapter3.js",
+    "frontend/src/chapters/chapter4.js",
+    "frontend/src/chapters/chapter5.js",
+    "frontend/src/chapters/chapter6.js",
+    "frontend/src/chapters/chapter7.js",
+    "frontend/src/chapters/chapter8.js",
+    "frontend/src/chapters/chapter9.js",
+    "frontend/src/components/BlastEffect.tsx",
+    "frontend/src/components/CakeScene.tsx",
+    "frontend/src/components/ChapterSection.tsx",
+    "frontend/src/components/CinematicReveal.tsx",
+    "frontend/src/components/ClosureOverlay.tsx",
+    "frontend/src/components/FeedbackForm.tsx",
+    "frontend/src/components/FramedPanel.tsx",
+    "frontend/src/components/GiftBox.tsx",
+    "frontend/src/components/GlobalBackground.tsx",
+    "frontend/src/components/MemoryModal.tsx",
+    "frontend/src/components/MomentCard.tsx",
+    "frontend/src/components/MuteToggle.tsx",
+    "frontend/src/components/NextChapterButton.tsx",
+    "frontend/src/components/ParallaxLayer.tsx",
+    "frontend/src/components/ParticlesOverlay.tsx",
+    "frontend/src/components/PolaroidCard.tsx",
+    "frontend/src/components/QuotesCarousel.tsx",
+    "frontend/src/components/RouteTransitionOverlay.tsx",
+    "frontend/src/components/ScrollReveal.tsx",
+    "frontend/src/components/SwipePanels.tsx",
+    "frontend/src/components/TypewriterText.tsx",
+    "frontend/src/components/WarmOverlay.tsx",
+    "frontend/src/components/WordByWordText.tsx",
+    "frontend/src/content/memories.js",
+    "frontend/src/content/memories.ts",
+    "frontend/src/content/moments.js",
+    "frontend/src/content/moments.ts",
+    "frontend/src/content/poems.js",
+    "frontend/src/content/poems.ts",
+    "frontend/src/content/quotes.js",
+    "frontend/src/content/quotes.ts",
+    "frontend/src/content/reflection.js",
+    "frontend/src/content/reflection.ts",
+    "frontend/src/hooks/useDragBlowOut.ts",
+    "frontend/src/hooks/useReducedMotion.ts",
+    "frontend/src/hooks/useSwipeNavigation.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/backendClient.ts",
+    "frontend/src/lib/wordCount.ts",
+    "frontend/src/main.js",
+    "frontend/src/pages/ChapterPage.tsx",
+    "frontend/src/router/renderChapter.js",
+    "frontend/src/router/router.js",
+    "frontend/src/sections/Section1.tsx",
+    "frontend/src/sections/Section2.tsx",
+    "frontend/src/sections/Section3.tsx",
+    "frontend/src/sections/Section4.tsx",
+    "frontend/src/sections/Section5.tsx",
+    "frontend/src/sections/Section6.tsx",
+    "frontend/src/sections/Section7.tsx",
+    "frontend/src/sections/Section8.tsx",
+    "frontend/src/sections/Section9.tsx",
+    "frontend/src/state/StoryContext.tsx",
+    "frontend/src/state/storyState.js",
+    "frontend/src/ui/blastEffect.js",
+    "frontend/src/ui/cakeScene.js",
+    "frontend/src/ui/chapterSection.js",
+    "frontend/src/ui/feedbackForm.js",
+    "frontend/src/ui/memoryModal.js",
+    "frontend/src/ui/muteToggle.js",
+    "frontend/src/ui/nextChapterButton.js",
+    "frontend/src/ui/particlesOverlay.js",
+    "frontend/src/ui/quotesCarousel.js",
+    "frontend/src/ui/swipePanels.js",
+    "frontend/src/ui/typewriter.js",
+    "frontend/src/ui/wordByWord.js",
+    "project_state.json"
+  ]
+}

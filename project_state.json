@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Convert the existing React + Tailwind + backend app into a frontend-only implementation using plain HTML/CSS/JavaScript while preserving the current UI, theme, chapters, and all animations/effects (including the cake animation).",
+  "architectural_notes": [
+    "Target architecture: static frontend-only site using plain HTML, CSS, and vanilla JavaScript (no backend).",
+    "Migration constraint: preserve existing UI, theme, chapters, and all animations/effects exactly as-is."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-remove-all-backend-dependencies-and-internet-computer-actor-usage-so-the-project-runs-as-a-frontend-only-site-with-no-motoko-canister-required",
+      "title": "Remove all backend dependencies and Internet Computer actor usage so the project runs as a frontend-only site with no Motoko canister required.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-convert-the-react-typescript-tailwind-implementation-into-a-plain-html-css-javascript-implementation-while-keeping-the-current-ui-theme-chapters-and-animation-effects-visually-and-behaviorally-the-same",
+      "title": "Convert the React + TypeScript + Tailwind implementation into a plain HTML/CSS/JavaScript implementation while keeping the current UI, theme, chapters, and animation effects visually and behaviorally the same.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-chapter-navigation-in-plain-javascript-that-preserves-the-existing-chapter-based-routing-behavior-starting-at-chapter-1-and-allowing-navigation-between-chapters-without-using-tanstack-router",
+      "title": "Implement chapter navigation in plain JavaScript that preserves the existing chapter-based routing behavior (starting at chapter 1 and allowing navigation between chapters) without using TanStack Router.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-preserve-the-global-cinematic-background-and-overlay-effects-in-plain-javascript-including-the-animated-canvas-gradient-and-the-noise-smoke-overlays-using-the-same-existing-static-assets",
+      "title": "Preserve the global cinematic background and overlay effects in plain JavaScript, including the animated canvas gradient and the noise/smoke overlays using the same existing static assets.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-replace-backend-feedback-submission-with-a-frontend-only-equivalent-while-preserving-the-exact-ux-flow-enforce-the-150-170-word-validation-show-the-same-error-states-and-after-successful-submission-fade-out-music-and-show-the-final-closure-overlay",
+      "title": "Replace backend feedback submission with a frontend-only equivalent while preserving the exact UX flow: enforce the 150–170 word validation, show the same error states, and after successful submission fade out music and show the final closure overlay.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-preserve-all-interactive-story-state-behaviors-music-start-mute-memory-modal-selection-flame-blown-out-state-gift-opened-state-feedback-submitted-state-using-plain-javascript-state-management-while-keeping-the-same-interaction-timings-and-transitions",
+      "title": "Preserve all interactive story state behaviors (music start/mute, memory modal selection, flame blown-out state, gift opened state, feedback submitted state) using plain JavaScript state management while keeping the same interaction timings and transitions.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-keep-all-existing-static-assets-generated-images-and-audio-and-ensure-the-plain-html-css-js-version-references-them-with-the-same-urls-paths-so-visuals-and-audio-remain-unchanged",
+      "title": "Keep all existing static assets (generated images and audio) and ensure the plain HTML/CSS/JS version references them with the same URLs/paths so visuals and audio remain unchanged.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Remove backend and convert the current React + Tailwind project into a plain HTML/CSS/JavaScript frontend-only version, preserving UI/theme/chapters and all animations/effects (including cake animation).",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Remove Motoko backend and convert React/Tailwind app to plain HTML/CSS/JavaScript while preserving UI, theme, chapters, and animations",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

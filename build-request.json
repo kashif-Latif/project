@@ -1,0 +1,151 @@
+{
+  "kind": "build_request",
+  "title": "Remove Motoko backend and convert React/Tailwind app to plain HTML/CSS/JavaScript while preserving UI, theme, chapters, and animations",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Remove all backend dependencies and Internet Computer actor usage so the project runs as a frontend-only site with no Motoko canister required.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Just remove the backend and convert the whole scenario and syntax to the simple HTML, JavaScript and CSS."
+        ]
+      },
+      "acceptanceCriteria": [
+        "No frontend code attempts to create/use an IC actor (no calls to submitFeedback via backend actor).",
+        "The app builds/runs without deploying or running the Motoko canister.",
+        "User interactions that previously depended on the backend (feedback submission) still complete successfully using frontend-only behavior (see REQ-5)."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Convert the React + TypeScript + Tailwind implementation into a plain HTML/CSS/JavaScript implementation while keeping the current UI, theme, chapters, and animation effects visually and behaviorally the same.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Keep everything same. Everything should remain same. The UI, the animations, as well as the theme, as well as the animation effects and the chapters, all should remain same."
+        ]
+      },
+      "acceptanceCriteria": [
+        "The runtime entrypoint is plain HTML that does not mount a React application (no React root render).",
+        "All chapter content (1 through 9) is present and navigable in the converted version.",
+        "Styling matches the current dark cinematic theme and typography tokens currently expressed via Tailwind/theme variables.",
+        "All key animations/effects still occur: background animation, reveals/transitions, swipe/carousel interactions, parallax behaviors, gift blast/open sequence, and the cake flame interaction."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement chapter navigation in plain JavaScript that preserves the existing chapter-based routing behavior (starting at chapter 1 and allowing navigation between chapters) without using TanStack Router.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "...the chapters, all should remain same."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Opening the site defaults to Chapter 1 (equivalent of redirect from '/').",
+        "Chapters can be navigated sequentially (equivalent to NextChapterButton behavior, including the current exclusions/behavioral differences between chapters where applicable).",
+        "Navigating chapters resets scroll position to the top (matching current ChapterPage behavior)."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Preserve the global cinematic background and overlay effects in plain JavaScript, including the animated canvas gradient and the noise/smoke overlays using the same existing static assets.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Keep everything same. The UI, the animations..."
+        ]
+      },
+      "acceptanceCriteria": [
+        "The animated canvas background runs continuously and resizes correctly on window resize (matching current GlobalBackground behavior).",
+        "Noise and smoke overlays render using existing assets referenced by the current app (e.g., /assets/generated/noise-tile.dim_512x512.png and /assets/generated/smoke-overlay.dim_1920x1080.png).",
+        "The background remains fixed behind the chapter content, matching current layering (background behind main content)."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Replace backend feedback submission with a frontend-only equivalent while preserving the exact UX flow: enforce the 150–170 word validation, show the same error states, and after successful submission fade out music and show the final closure overlay.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "...remove the backend... Keep everything same... And the code should run..."
+        ]
+      },
+      "acceptanceCriteria": [
+        "The feedback form enforces the same word-count rules (min 150, max 170) and displays the same error messaging behavior, including the multi-attempt minimum-word message behavior.",
+        "On successful submission, the app performs the same sequence: submits (frontend-only), fades out music, then shows the closure overlay after the same delay as the current implementation.",
+        "Feedback is persisted locally (e.g., localStorage) so that a page refresh can still show that feedback was submitted (or the final state is preserved) without any backend.",
+        "No network calls to the removed backend occur during feedback submission."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Preserve all interactive story state behaviors (music start/mute, memory modal selection, flame blown-out state, gift opened state, feedback submitted state) using plain JavaScript state management while keeping the same interaction timings and transitions.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Keep everything same. ... all things should remain same."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Music behavior matches current logic: track loads from the same asset path, supports start, mute toggle, fade-in and fade-out, and cleans up appropriately.",
+        "Section 8 cake interaction works the same: flame follows cursor subtly; dragging on the flame triggers blow-out and swaps to the gift box state.",
+        "Section 9 gift interaction works the same: glow/disabled state during opening, blast effect timing (~1500ms), then message reveal and feedback form reveal timing (including delayed reveal currently used).",
+        "Modal/gallery interactions (memories) and swipe-based navigation behaviors remain functional and feel equivalent to the current app."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Keep all existing static assets (generated images and audio) and ensure the plain HTML/CSS/JS version references them with the same URLs/paths so visuals and audio remain unchanged.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Keep everything same... the animation of cake, all things should remain same."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Existing assets under /assets (including /assets/generated/* and /assets/audio/*) are still used and load successfully in the converted version.",
+        "No required asset is routed through or fetched from a backend canister endpoint.",
+        "The birthday cake image and any other generated imagery used by chapters remain unchanged and render at the same sizes/responsiveness."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not edit files under frontend/src/components/ui (read-only UI component sources). If equivalents are needed, recreate them as plain HTML/CSS/JS outside that directory.",
+    "Do not edit immutable paths listed in SYSTEM_CONTEXT (frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui). If conversion makes them unused, leave them unused rather than modifying them.",
+    "Preserve the existing UI/theme/animations/chapters behavior; changes should be limited to framework removal and necessary rewiring to plain HTML/CSS/JS.",
+    "Use English for any user-facing text."
+  ],
+  "nonGoals": [
+    "Adding new features beyond parity with the current chapters/interactions.",
+    "Introducing a new design/theme or changing copy/content.",
+    "Integrating any third-party auth, databases, or external backend services to replace the removed canister."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

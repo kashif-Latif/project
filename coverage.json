@@ -1,0 +1,252 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-15T11:16:09.957Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 7,
+    "implemented": 7,
+    "items": [
+      {
+        "id": "REQ-1",
+        "summary": "Remove all backend dependencies and Internet Computer actor usage so the project runs as a frontend-only site with no Motoko canister required.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/index.html",
+          "frontend/src/main.js",
+          "frontend/src/app/bootstrap.js"
+        ],
+        "matchedFiles": [
+          "frontend/index.html",
+          "frontend/src/main.js"
+        ]
+      },
+      {
+        "id": "REQ-2",
+        "summary": "Convert the React + TypeScript + Tailwind implementation into a plain HTML/CSS/JavaScript implementation while keeping the current UI, theme, chapters, and animation effects visually and behaviorally the same.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/index.css",
+          "frontend/src/app/layout.js",
+          "frontend/src/chapters/chapter1.js",
+          "frontend/src/chapters/chapter2.js",
+          "frontend/src/chapters/chapter3.js",
+          "frontend/src/chapters/chapter4.js",
+          "frontend/src/chapters/chapter5.js",
+          "frontend/src/chapters/chapter6.js",
+          "frontend/src/chapters/chapter7.js",
+          "frontend/src/chapters/chapter8.js",
+          "frontend/src/chapters/chapter9.js",
+          "frontend/src/ui/reveal.js",
+          "frontend/src/ui/transitions.js",
+          "frontend/src/ui/typewriter.js",
+          "frontend/src/ui/wordByWord.js"
+        ],
+        "matchedFiles": [
+          "frontend/src/index.css",
+          "frontend/src/chapters/chapter1.js",
+          "frontend/src/chapters/chapter2.js",
+          "frontend/src/chapters/chapter3.js",
+          "frontend/src/chapters/chapter4.js",
+          "frontend/src/chapters/chapter5.js",
+          "frontend/src/chapters/chapter6.js",
+          "frontend/src/chapters/chapter7.js",
+          "frontend/src/chapters/chapter8.js",
+          "frontend/src/chapters/chapter9.js",
+          "frontend/src/ui/typewriter.js",
+          "frontend/src/ui/wordByWord.js"
+        ]
+      },
+      {
+        "id": "REQ-3",
+        "summary": "Implement chapter navigation in plain JavaScript that preserves the existing chapter-based routing behavior (starting at chapter 1 and allowing navigation between chapters) without using TanStack Router.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/router/router.js",
+          "frontend/src/router/navigation.js",
+          "frontend/src/app/renderChapter.js"
+        ],
+        "matchedFiles": [
+          "frontend/src/router/router.js"
+        ]
+      },
+      {
+        "id": "REQ-4",
+        "summary": "Preserve the global cinematic background and overlay effects in plain JavaScript, including the animated canvas gradient and the noise/smoke overlays using the same existing static assets.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/background/globalBackground.js",
+          "frontend/index.html"
+        ],
+        "matchedFiles": [
+          "frontend/src/background/globalBackground.js",
+          "frontend/index.html"
+        ]
+      },
+      {
+        "id": "REQ-5",
+        "summary": "Replace backend feedback submission with a frontend-only equivalent while preserving the exact UX flow: enforce the 150–170 word validation, show the same error states, and after successful submission fade out music and show the final closure overlay.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/feedback/feedbackForm.js",
+          "frontend/src/feedback/feedbackStorage.js",
+          "frontend/src/lib/wordCount.js",
+          "frontend/src/ui/closureOverlay.js",
+          "frontend/src/chapters/chapter9.js"
+        ],
+        "matchedFiles": [
+          "frontend/src/chapters/chapter9.js"
+        ]
+      },
+      {
+        "id": "REQ-6",
+        "summary": "Preserve all interactive story state behaviors (music start/mute, memory modal selection, flame blown-out state, gift opened state, feedback submitted state) using plain JavaScript state management while keeping the same interaction timings and transitions.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/state/storyState.js",
+          "frontend/src/audio/musicController.js",
+          "frontend/src/ui/muteToggle.js",
+          "frontend/src/interactions/cakeScene.js",
+          "frontend/src/interactions/dragBlowOut.js",
+          "frontend/src/interactions/swipeNavigation.js",
+          "frontend/src/interactions/memoryModal.js",
+          "frontend/src/interactions/giftSequence.js",
+          "frontend/src/ui/reducedMotion.js"
+        ],
+        "matchedFiles": [
+          "frontend/src/state/storyState.js",
+          "frontend/src/audio/musicController.js",
+          "frontend/src/ui/muteToggle.js"
+        ]
+      },
+      {
+        "id": "REQ-7",
+        "summary": "Keep all existing static assets (generated images and audio) and ensure the plain HTML/CSS/JS version references them with the same URLs/paths so visuals and audio remain unchanged.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/content/memories.js",
+          "frontend/src/content/moments.js",
+          "frontend/src/content/poems.js",
+          "frontend/src/content/quotes.js",
+          "frontend/src/content/reflection.js",
+          "frontend/src/chapters/chapter2.js",
+          "frontend/src/chapters/chapter5.js",
+          "frontend/src/chapters/chapter8.js",
+          "frontend/src/audio/musicController.js"
+        ],
+        "matchedFiles": [
+          "frontend/src/content/memories.js",
+          "frontend/src/content/moments.js",
+          "frontend/src/content/poems.js",
+          "frontend/src/content/quotes.js",
+          "frontend/src/content/reflection.js",
+          "frontend/src/chapters/chapter2.js",
+          "frontend/src/chapters/chapter5.js",
+          "frontend/src/chapters/chapter8.js",
+          "frontend/src/audio/musicController.js"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "build-request.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/animations/motion.ts",
+    "frontend/src/audio/MusicController.ts",
+    "frontend/src/audio/musicController.js",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/background/globalBackground.js",
+    "frontend/src/chapters/chapter1.js",
+    "frontend/src/chapters/chapter2.js",
+    "frontend/src/chapters/chapter3.js",
+    "frontend/src/chapters/chapter4.js",
+    "frontend/src/chapters/chapter5.js",
+    "frontend/src/chapters/chapter6.js",
+    "frontend/src/chapters/chapter7.js",
+    "frontend/src/chapters/chapter8.js",
+    "frontend/src/chapters/chapter9.js",
+    "frontend/src/components/BlastEffect.tsx",
+    "frontend/src/components/CakeScene.tsx",
+    "frontend/src/components/ChapterSection.tsx",
+    "frontend/src/components/CinematicReveal.tsx",
+    "frontend/src/components/ClosureOverlay.tsx",
+    "frontend/src/components/FeedbackForm.tsx",
+    "frontend/src/components/FramedPanel.tsx",
+    "frontend/src/components/GiftBox.tsx",
+    "frontend/src/components/GlobalBackground.tsx",
+    "frontend/src/components/MemoryModal.tsx",
+    "frontend/src/components/MomentCard.tsx",
+    "frontend/src/components/MuteToggle.tsx",
+    "frontend/src/components/NextChapterButton.tsx",
+    "frontend/src/components/ParallaxLayer.tsx",
+    "frontend/src/components/ParticlesOverlay.tsx",
+    "frontend/src/components/PolaroidCard.tsx",
+    "frontend/src/components/QuotesCarousel.tsx",
+    "frontend/src/components/RouteTransitionOverlay.tsx",
+    "frontend/src/components/ScrollReveal.tsx",
+    "frontend/src/components/SwipePanels.tsx",
+    "frontend/src/components/TypewriterText.tsx",
+    "frontend/src/components/WarmOverlay.tsx",
+    "frontend/src/components/WordByWordText.tsx",
+    "frontend/src/content/memories.js",
+    "frontend/src/content/memories.ts",
+    "frontend/src/content/moments.js",
+    "frontend/src/content/moments.ts",
+    "frontend/src/content/poems.js",
+    "frontend/src/content/poems.ts",
+    "frontend/src/content/quotes.js",
+    "frontend/src/content/quotes.ts",
+    "frontend/src/content/reflection.js",
+    "frontend/src/content/reflection.ts",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/useDragBlowOut.ts",
+    "frontend/src/hooks/useReducedMotion.ts",
+    "frontend/src/hooks/useSwipeNavigation.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/backendClient.ts",
+    "frontend/src/lib/wordCount.ts",
+    "frontend/src/main.js",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/ChapterPage.tsx",
+    "frontend/src/router/renderChapter.js",
+    "frontend/src/router/router.js",
+    "frontend/src/sections/Section1.tsx",
+    "frontend/src/sections/Section2.tsx",
+    "frontend/src/sections/Section3.tsx",
+    "frontend/src/sections/Section4.tsx",
+    "frontend/src/sections/Section5.tsx",
+    "frontend/src/sections/Section6.tsx",
+    "frontend/src/sections/Section7.tsx",
+    "frontend/src/sections/Section8.tsx",
+    "frontend/src/sections/Section9.tsx",
+    "frontend/src/state/StoryContext.tsx",
+    "frontend/src/state/storyState.js",
+    "frontend/src/ui/blastEffect.js",
+    "frontend/src/ui/cakeScene.js",
+    "frontend/src/ui/chapterSection.js",
+    "frontend/src/ui/feedbackForm.js",
+    "frontend/src/ui/memoryModal.js",
+    "frontend/src/ui/muteToggle.js",
+    "frontend/src/ui/nextChapterButton.js",
+    "frontend/src/ui/particlesOverlay.js",
+    "frontend/src/ui/quotesCarousel.js",
+    "frontend/src/ui/swipePanels.js",
+    "frontend/src/ui/typewriter.js",
+    "frontend/src/ui/wordByWord.js",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}
